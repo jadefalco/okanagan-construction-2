@@ -1,2 +1,7 @@
 # Scraps local notes
 .scraps/
+
+# Full-resolution photo originals (kept outside the repo)
+images/lakeside-getaway/after-prof/
+*.HEIC
+*.heic

@@ -204,10 +204,63 @@
             opacity: 1;
             transform: translateY(0);
         }
-        .hero-title-line {
+        .hero-heading-stack {
+            display: grid;
+            justify-items: center;
+        }
+        .hero-heading-stack > * {
+            grid-area: 1 / 1;
+        }
+        /* Hero headline: large serif H1 scales up and fades in on load. */
+        @keyframes heroH1In {
+            0% { opacity: 0; transform: scale(0.98); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+        .hero-h1 {
+            opacity: 0;
+            animation: heroH1In 1.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        /* Eyebrow tagline: whispers in after the headline lands. */
+        @keyframes heroEyebrowLineIn {
+            0% { opacity: 0; transform: translateY(-20px) scale(0.95); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        @keyframes heroDividerIn {
+            0% { opacity: 0; transform: translateY(-10px); }
+            100% { opacity: 0.7; transform: translateY(0); }
+        }
+        .hero-eyebrow-line {
             display: block;
-            line-height: 1.0;
-            margin-bottom: 0.1em;
+            opacity: 0;
+        }
+        .hero-eyebrow-line--top {
+            transform: translateY(-20px) scale(0.95);
+            animation: heroEyebrowLineIn 2.2s cubic-bezier(0.16, 1, 0.3, 1) 2.5s forwards;
+        }
+        .hero-eyebrow-line--bottom {
+            transform: translateY(20px) scale(0.95);
+            animation: heroEyebrowLineIn 2.2s cubic-bezier(0.16, 1, 0.3, 1) 3.7s forwards;
+        }
+        .hero-divider {
+            opacity: 0;
+            animation: heroDividerIn 2.2s cubic-bezier(0.16, 1, 0.3, 1) 2.5s forwards;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .hero-h1 {
+                opacity: 1;
+                transform: scale(1);
+                animation: none;
+            }
+            .hero-eyebrow-line {
+                animation: none;
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+            .hero-divider {
+                opacity: 0.7;
+                transform: translateY(0);
+                animation: none;
+            }
         }
         .project-card h3 {
             font-size: 1.25rem;
@@ -479,7 +532,8 @@
         gap: 1.5rem;
     }
 
-    .menu-overlay a {
+    .menu-overlay a,
+    .menu-overlay .menu-services-toggle {
         font-size: 2.5rem !important;
         line-height: 1.1;
     }
@@ -489,13 +543,13 @@
         min-height: 100svh;
     }
 
-    .hero-title-line {
+    .hero-heading-stack {
         line-height: 0.95;
     }
 
     #home h1 {
-        font-size: clamp(3rem, 12vw, 4.5rem) !important;
-        letter-spacing: -0.03em;
+        font-size: clamp(2.5rem, 9vw, 3.5rem) !important;
+        letter-spacing: -0.02em;
     }
 
     #home p {
@@ -633,7 +687,82 @@
         transform: translateY(30px);
     }
 }
-    </style>
+    
+/* --- Services submenu (shared nav addition) --- */
+.menu-overlay {
+    overflow-y: auto;
+}
+.menu-overlay > nav {
+    margin-top: auto;
+    margin-bottom: auto;
+    width: 100%;
+}
+.menu-overlay.visible-menu .menu-item:nth-child(6) { transition-delay: 0.6s; }
+.menu-services-toggle {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    width: 100%;
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+    text-align: left;
+    font-weight: inherit;
+}
+.menu-chevron {
+    width: 1rem;
+    height: 1rem;
+    flex: none;
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.menu-services-toggle[aria-expanded="true"] .menu-chevron {
+    transform: rotate(180deg);
+}
+.menu-submenu {
+    display: none;
+}
+.menu-submenu.open {
+    display: block;
+    margin-top: 1.25rem;
+    padding-left: 1.25rem;
+    border-left: 1px solid rgba(196, 181, 157, 0.35);
+    animation: menuSubmenuIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes menuSubmenuIn {
+    from { opacity: 0; transform: translateY(-8px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+.menu-overlay .submenu-link {
+    display: block;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.8rem !important;
+    line-height: 1.4;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.55);
+    padding: 0.5rem 0;
+    transition: color 0.3s ease;
+}
+.menu-overlay .submenu-link:hover,
+.menu-overlay .submenu-link:focus-visible {
+    color: #C4B59D;
+}
+.menu-overlay .submenu-link--all {
+    color: rgba(255, 255, 255, 0.85);
+    margin-bottom: 0.35rem;
+    padding-bottom: 0.85rem;
+    border-bottom: 1px solid rgba(196, 181, 157, 0.2);
+}
+.menu-overlay .submenu-link--all:hover,
+.menu-overlay .submenu-link--all:focus-visible {
+    color: #C4B59D;
+}
+@media (prefers-reduced-motion: reduce) {
+    .menu-chevron { transition: none; }
+    .menu-submenu.open { animation: none; }
+}
+</style>
 </head>
 <body class="font-sans text-charcoal bg-white antialiased selection:bg-forest selection:text-white">
 
@@ -667,6 +796,23 @@
                     <a href="about.html" class="font-serif text-2xl lg:text-4xl text-white hover:text-gold transition-colors duration-300" onclick="closeMenu()">About</a>
                 </li>
                 <li class="menu-item">
+                    <button type="button" class="menu-services-toggle font-serif text-2xl lg:text-4xl text-white hover:text-gold transition-colors duration-300" aria-expanded="false" aria-controls="services-submenu" onclick="this.setAttribute('aria-expanded', this.nextElementSibling.classList.toggle('open'))">
+                        Services
+                        <svg class="menu-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </button>
+                    <ul id="services-submenu" class="menu-submenu">
+                        <li><a href="services/index.html" class="submenu-link submenu-link--all" onclick="closeMenu()">All Services</a></li>
+                        <li><a href="services/kitchen-renovations.html" class="submenu-link" onclick="closeMenu()">Kitchen Renovations</a></li>
+                        <li><a href="services/bathroom-renovations.html" class="submenu-link" onclick="closeMenu()">Bathroom Renovations</a></li>
+                        <li><a href="services/home-additions.html" class="submenu-link" onclick="closeMenu()">Home Additions</a></li>
+                        <li><a href="services/custom-home-builds.html" class="submenu-link" onclick="closeMenu()">Custom Home Builds</a></li>
+                        <li><a href="services/basement-renovations.html" class="submenu-link" onclick="closeMenu()">Basement Renovations</a></li>
+                        <li><a href="services/deck-building.html" class="submenu-link" onclick="closeMenu()">Deck Building</a></li>
+                    </ul>
+                </li>
+                <li class="menu-item">
                     <a href="faq.html" class="font-serif text-2xl lg:text-4xl text-white hover:text-gold transition-colors duration-300" onclick="closeMenu()">FAQ</a>
                 </li>
                 <li class="menu-item">
@@ -693,15 +839,15 @@
         <div class="relative z-10 h-full flex flex-col justify-center items-center text-center px-6">
             <div class="hero-from-top mb-6">
                 <p class="text-white/85 text-lg tracking-[0.3em] uppercase font-medium drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]">
-                    Okanagan Inspired Construction
+                    <span class="hero-eyebrow-line hero-eyebrow-line--top">From Vision</span>
+                    <span class="hero-eyebrow-line hero-eyebrow-line--bottom">to Reality</span>
                 </p>
-                <div class="w-12 h-[1px] bg-gold mt-3 mx-auto opacity-70"></div>
+                <div class="hero-divider w-12 h-[1px] bg-gold mt-3 mx-auto"></div>
             </div>
 
-            <h1 class="font-serif text-5xl lg:text-7xl xl:text-8xl text-white font-medium mb-14 max-w-5xl drop-shadow-[0_4px_24px_rgba(0,0,0,0.8)]">
-    <span class="hero-title-line hero-from-top">From Vision</span>
-    <span class="hero-title-line hero-from-bottom">To Reality</span>
-</h1>
+            <h1 class="hero-h1 font-serif text-4xl lg:text-5xl xl:text-6xl text-white font-medium leading-tight drop-shadow-[0_4px_24px_rgba(0,0,0,0.8)] max-w-6xl mx-auto mb-14">
+                Renovation Contractors &amp; Custom Home Builders in Kelowna
+            </h1>
             
             <p class="hero-from-bottom text-white text-lg lg:text-xl font-normal max-w-2xl mb-12 leading-relaxed drop-shadow-[0_2px_10px_rgba(0,0,0,0.95)]">
                 Renovations & Additions in the Okanagan<br>
@@ -835,6 +981,11 @@
                         Renovations & Transformations
                     </h2>
                 </div>
+                <div class="mt-10 lg:mt-0 lg:pl-12 lg:text-right">
+                    <p class="text-charcoal/60 font-light leading-relaxed max-w-sm lg:ml-auto">
+                        The same team also handles <a href="services/custom-home-builds.html" class="text-forest underline decoration-gold/60 decoration-1 underline-offset-4 hover:text-gold transition-colors duration-300">custom home builds</a>, <a href="services/basement-renovations.html" class="text-forest underline decoration-gold/60 decoration-1 underline-offset-4 hover:text-gold transition-colors duration-300">basement renovations</a>, and <a href="services/deck-building.html" class="text-forest underline decoration-gold/60 decoration-1 underline-offset-4 hover:text-gold transition-colors duration-300">deck building</a> across the Okanagan.
+                    </p>
+                </div>
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
@@ -888,7 +1039,7 @@
                 Renovations done right — with experience you can trust.
             </h2>
             <p class="reveal stagger-2 text-charcoal/60 text-lg leading-relaxed font-light max-w-2xl mx-auto">
-                From full remodels to complex additions, we specialize in transforming homes with precision, adaptability, and a deep understanding of what our clients truly want.
+                From full <a href="services/kitchen-renovations.html" class="text-forest underline decoration-gold/60 decoration-1 underline-offset-4 hover:text-gold transition-colors duration-300">kitchen</a> and <a href="services/bathroom-renovations.html" class="text-forest underline decoration-gold/60 decoration-1 underline-offset-4 hover:text-gold transition-colors duration-300">bathroom renovations</a> to complex <a href="services/home-additions.html" class="text-forest underline decoration-gold/60 decoration-1 underline-offset-4 hover:text-gold transition-colors duration-300">home additions</a>, we specialize in transforming homes with precision, adaptability, and a deep understanding of what our clients truly want.
             </p>
         </div>
     </section>
@@ -990,7 +1141,7 @@
                     </h2>
                     <div class="space-y-6 text-charcoal/70 font-light leading-relaxed text-lg">
                         <p>
-                            Our strength comes from experience — and the ability to adapt when things don't go as planned.
+                            Okanagan Inspired Construction has been transforming homes across the Okanagan since 2005. Our strength comes from experience — and the ability to adapt when things don't go as planned.
                             With decades of combined construction knowledge, Bruce and our team are known for finding solutions others can't.
                         </p>
                         <p>
@@ -1249,6 +1400,7 @@
         <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center">
             <div class="mb-8 md:mb-0 text-center md:text-left flex flex-col items-center md:items-start">
                 <img src="images/logo.png" alt="Okanagan Inspired Construction Logo" class="h-16 w-auto mb-4 opacity-90">
+                <p class="text-white/60 text-sm font-light tracking-wide mb-2">Okanagan Inspired Construction Inc.</p>
                 <p class="text-white/40 text-sm font-light tracking-wide">
                     CHBA Member • Licensed • Insured
                 </p>
@@ -1257,6 +1409,7 @@
                 <nav class="mb-4">
                     <a href="index.html" class="text-white/40 hover:text-gold text-sm mx-3 transition-colors duration-300">Home</a>
                     <a href="about.html" class="text-white/40 hover:text-gold text-sm mx-3 transition-colors duration-300">About</a>
+                    <a href="services/index.html" class="text-white/40 hover:text-gold text-sm mx-3 transition-colors duration-300">Services</a>
                     <a href="faq.html" class="text-white/40 hover:text-gold text-sm mx-3 transition-colors duration-300">FAQ</a>
                     <a href="#contact" class="text-white/40 hover:text-gold text-sm mx-3 transition-colors duration-300">Contact</a>
                 </nav>
@@ -1594,4 +1747,5 @@ form.addEventListener('submit', async function(e) {
         });
     </script>
 </body>
-</html>
+</html>< ! - -   t r i g g e r   r e b u i l d   - - >  
+ 
