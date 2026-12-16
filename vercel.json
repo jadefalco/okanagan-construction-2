@@ -1,3 +1,16 @@
 {
-  "framework": null
+  "framework": null,
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "okanagan-construction-2.vercel.app" }],
+      "destination": "https://www.okanaganconstruction.ca/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/services",
+      "destination": "/services/index.html",
+      "permanent": true
+    }
+  ]
 }
