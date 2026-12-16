@@ -1,6 +1,13 @@
 #!/bin/sh
-# Auto-regenerate sitemap before every commit
+# Rebuild the Tailwind stylesheet so any new classes in the HTML are styled.
+# To build by hand, run the npx line below from the repo root.
+if ! npx --yes tailwindcss@3.4.17 -c scripts/tailwind.config.js -i scripts/tailwind.input.css -o css/tailwind.css --minify; then
+  echo "Tailwind build failed; commit stopped so the site isn't published with missing styles." >&2
+  exit 1
+fi
+git add css/tailwind.css
 
+# Auto-regenerate sitemap before every commit
 node scripts/generate-sitemap.js
 
 # Stage the regenerated sitemap if it changed
