@@ -316,6 +316,17 @@
     .menu-chevron { transition: none; }
     .menu-submenu.open { animation: none; }
 }
+
+/* Deck page body: photo rows */
+.deck-row + .deck-row { margin-top: 5rem; }
+.deck-photo { margin: 0; }
+.deck-photo img { height: auto; }
+.deck-photo--portrait { max-width: 22rem; margin-left: auto; margin-right: auto; }
+@media (min-width: 1024px) {
+    .deck-row + .deck-row { margin-top: 7rem; }
+    .deck-row .deck-text-second { order: 2; }
+    .deck-photo--portrait img { max-height: 36rem; width: auto; margin: 0 auto; }
+}
 </style>
 <link rel="stylesheet" href="/css/tailwind.css">
 </head>
@@ -407,28 +418,36 @@
 
     <!-- Body copy -->
     <section class="py-20 lg:py-28 px-6">
-        <div class="max-w-3xl mx-auto">
-        <h2 class="reveal font-serif text-3xl lg:text-4xl text-forest font-medium leading-snug mt-16 mb-8">
-            Deck building across the Okanagan, built like structure
-        </h2>
+        <div class="deck-rows max-w-6xl mx-auto">
 
-        <p class="reveal text-charcoal/70 font-light text-lg leading-relaxed mb-6">
-            Decks fail in predictable ways. The ledger board was fastened to the rim joist without proper flashing, and water tracked into the wall. Footings weren't taken deep enough and the frost cycle lifted them. Railing posts were bolted through decking instead of tied to the frame. None of these are exotic mistakes — they're just what happens when a deck is treated as carpentry rather than as structure.
-        </p>
+        <div class="deck-row grid lg:grid-cols-2 gap-10 items-center">
+            <div class="reveal">
+                <h2 class="font-serif text-3xl lg:text-4xl text-forest font-medium leading-snug mb-8">
+                    Deck building across the Okanagan, built like part of the house
+                </h2>
+                <p class="text-charcoal/80 font-normal text-lg lg:text-xl leading-relaxed">
+                    Decks usually fail where you can't see: missing flashing, shallow footings, railings bolted through the deck boards. We engineer the spans, set footings below frost, flash the connection to the house, and anchor railings into the frame.
+                </p>
+            </div>
+            <figure class="reveal deck-photo">
+                <img src="../images/med-cliffside/exterior/covered-deck-lakeview.jpg" width="1920" height="1080" loading="lazy" alt="Covered deck with a hot tub and hanging chandeliers, looking out over the lake and hills" class="block w-full rounded-[28px] shadow-xl">
+            </figure>
+        </div>
 
-        <p class="reveal text-charcoal/70 font-light text-lg leading-relaxed mb-6">
-            We build decks the way we'd build a floor: engineered spans, footings sized and taken below frost, proper flashing and membrane where the deck meets the house, and railings that are actually anchored into the frame. On elevated decks — and on Okanagan hillside lots, most of them are elevated — that's the difference between something solid underfoot and something that moves when people walk across it.
-        </p>
+        <div class="deck-row grid lg:grid-cols-2 gap-10 items-center">
+            <div class="reveal deck-text-second">
+                <h3 class="font-serif text-2xl text-forest font-medium mb-6">
+                    Decks over living space
+                </h3>
+                <p class="text-charcoal/80 font-normal text-lg lg:text-xl leading-relaxed mb-6">
+                    These are a waterproofing job first. We plan the slope, membrane, and drainage before any finished surface goes down. It costs more up front, but it protects the room below.
+                </p>
 
-        <p class="reveal text-charcoal/70 font-light text-lg leading-relaxed mb-6">
-            We also build decks that sit over living space, which is a waterproofing job first and a deck second. That means a properly sloped substrate, a full membrane, and drainage worked out before any finished surface goes down. It costs more up front than a surface-level fix and it's the only version that doesn't leak into the room below.
-        </p>
+                <h3 class="font-serif text-2xl text-forest font-medium mt-14 mb-6">
+                    What we build
+                </h3>
 
-        <h3 class="reveal font-serif text-2xl text-forest font-medium mt-14 mb-6">
-            What we build
-        </h3>
-
-        <ul class="reveal grid gap-4 text-charcoal/70 font-light text-lg leading-relaxed mb-6">
+        <ul class="grid gap-4 text-charcoal/80 font-normal text-lg lg:text-xl leading-relaxed mb-6">
             <li class="flex gap-4">
                 <span class="text-gold mt-2 shrink-0" aria-hidden="true">&mdash;</span>
                 <span>Elevated and multi-level decks on sloped Okanagan lots</span>
@@ -458,30 +477,58 @@
                 <span>Stairs, landings, and grade-level patio transitions</span>
             </li>
         </ul>
+            </div>
+            <figure class="reveal deck-photo">
+                <img src="../images/med-cliffside/exterior/20140501_195428.jpeg" width="1800" height="1013" loading="lazy" alt="View from above of a multi-level deck with a covered hot tub, railings, and stairs stepping down a wooded, rocky slope" class="block w-full rounded-[28px] shadow-xl">
+            </figure>
+        </div>
 
-        <h2 class="reveal font-serif text-3xl lg:text-4xl text-forest font-medium leading-snug mt-16 mb-8">
-            Shade, sun, and lasting through an Okanagan summer
-        </h2>
+        <div class="deck-row grid lg:grid-cols-2 gap-10 items-center">
+            <div class="reveal">
+                <h2 class="font-serif text-3xl lg:text-4xl text-forest font-medium leading-snug mb-8">
+                    Made for Okanagan summers
+                </h2>
+                <p class="text-charcoal/80 font-normal text-lg lg:text-xl leading-relaxed">
+                    A south-facing deck with no cover can be too hot to use for much of the afternoon, so we talk about shade, direction, and materials early. We also handle permits and setbacks, which differ between municipalities.
+                </p>
+            </div>
+            <figure class="reveal deck-photo">
+                <img src="../images/med-cliffside/exterior/deck-pergola.jpg" width="1024" height="683" loading="lazy" alt="Ground-level deck under a pergola with striped outdoor chairs and hanging flower baskets, beside doors into the house" class="block w-full rounded-[28px] shadow-xl">
+            </figure>
+        </div>
 
-        <p class="reveal text-charcoal/70 font-light text-lg leading-relaxed mb-6">
-            Our summers are hard on outdoor space. A south-facing deck with no cover is unusable from eleven to four, and surface choice matters more here than in most climates — some composite decking gets genuinely too hot to stand on. We talk through orientation, cover, and material early, because those three decisions determine whether a deck gets used or admired from inside.
+        <div class="deck-row grid lg:grid-cols-2 gap-10 items-center">
+            <div class="reveal deck-text-second">
+                <h2 class="font-serif text-3xl lg:text-4xl text-forest font-medium leading-snug mb-8">
+                    Choosing your materials
+                </h2>
+            <ul class="grid gap-4 text-charcoal/80 font-normal text-lg lg:text-xl leading-relaxed mb-6">
+            <li class="flex gap-4">
+                <span class="text-gold mt-2 shrink-0" aria-hidden="true">&mdash;</span>
+                <span><strong class="font-medium text-charcoal">Composite:</strong> no annual refinishing, but choose a quality product. Cheap composite fades and can get too hot to stand on.</span>
+            </li>
+            <li class="flex gap-4">
+                <span class="text-gold mt-2 shrink-0" aria-hidden="true">&mdash;</span>
+                <span><strong class="font-medium text-charcoal">Cedar:</strong> feels great underfoot, and needs cleaning and oiling every couple of years.</span>
+            </li>
+            <li class="flex gap-4">
+                <span class="text-gold mt-2 shrink-0" aria-hidden="true">&mdash;</span>
+                <span><strong class="font-medium text-charcoal">Hardwood:</strong> looks extraordinary, and costs more.</span>
+            </li>
+            </ul>
+                <p class="text-charcoal/80 font-normal text-lg lg:text-xl leading-relaxed">
+                    Our own choice would be quality composite for the walking surface and cedar where your hands land, like rail caps and benches.
+                </p>
+            </div>
+            <figure class="reveal deck-photo deck-photo--portrait">
+                <img src="../images/med-cliffside/exterior/img_0154.jpg" width="1344" height="1800" loading="lazy" alt="Long outdoor staircase with handrails winding down a rocky, tree-covered hillside toward the lake" class="block w-full rounded-[28px] shadow-xl">
+            </figure>
+        </div>
+
+        <p class="reveal deck-row text-charcoal/80 font-normal text-lg lg:text-xl leading-relaxed max-w-3xl mx-auto text-center">
+            We work throughout Kelowna, West Kelowna, Lake Country, Peachland, Summerland, and Penticton.
         </p>
 
-        <p class="reveal text-charcoal/70 font-light text-lg leading-relaxed mb-6">
-            Deck building in Kelowna also means permits and setbacks on anything above a certain height, and rules that differ between municipalities. We handle that. We work throughout Kelowna, West Kelowna, Lake Country, Peachland, Summerland, and Penticton.
-        </p>
-
-        <h2 class="reveal font-serif text-3xl lg:text-4xl text-forest font-medium leading-snug mt-16 mb-8">
-            Materials, maintenance, and what we would choose
-        </h2>
-
-        <p class="reveal text-charcoal/70 font-light text-lg leading-relaxed mb-6">
-            If you asked what we'd build for ourselves: a properly framed deck with quality composite on the main walking surface, and cedar where your hands land — rail caps, benches, privacy screens. Composite has come a long way and handles the Okanagan sun without annual refinishing, but cheap composite fades and gets genuinely too hot to stand on, so the product you choose matters more than the category does.
-        </p>
-
-        <p class="reveal text-charcoal/70 font-light text-lg leading-relaxed mb-6">
-            Cedar is still beautiful and still the better feel underfoot, and it will want cleaning and oiling every couple of years to stay that way. That's a fair trade if you enjoy the work and a poor one if you don't, so it's worth being honest with yourself before choosing. Hardwoods look extraordinary and cost accordingly. Whatever goes on top, the frame underneath is where we won't compromise — it's the part you cannot redo in fifteen years without tearing everything else off first.
-        </p>
         </div>
     </section>
 
