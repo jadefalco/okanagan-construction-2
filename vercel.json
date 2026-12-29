@@ -3,13 +3,48 @@
   "redirects": [
     {
       "source": "/:path*",
-      "has": [{ "type": "host", "value": "okanagan-construction-2.vercel.app" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "okanagan-construction-2.vercel.app"
+        }
+      ],
       "destination": "https://www.okanaganconstruction.ca/:path*",
       "permanent": true
     },
     {
       "source": "/services",
       "destination": "/services/index.html",
+      "permanent": true
+    },
+    {
+      "source": "/projects/basement",
+      "destination": "/services/basement-renovations.html",
+      "permanent": true
+    },
+    {
+      "source": "/projects/bathrooms",
+      "destination": "/services/bathroom-renovations.html",
+      "permanent": true
+    },
+    {
+      "source": "/projects/kitchens",
+      "destination": "/services/kitchen-renovations.html",
+      "permanent": true
+    },
+    {
+      "source": "/projects/outdoor-projects",
+      "destination": "/services/deck-building.html",
+      "permanent": true
+    },
+    {
+      "source": "/projects",
+      "destination": "/#projects",
+      "permanent": true
+    },
+    {
+      "source": "/meet-team",
+      "destination": "/about.html",
       "permanent": true
     }
   ]
